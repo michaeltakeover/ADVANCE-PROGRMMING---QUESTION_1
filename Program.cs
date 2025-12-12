@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Linq; // Added for convenience
+using System.Linq; 
 using System.Text.RegularExpressions; // For better validation
 
 namespace ContactBookApp
@@ -52,7 +52,7 @@ namespace ContactBookApp
 
                 if(!int.TryParse(Console.ReadLine(), out choice))
                 {
-                    Console.WriteLine("❌ Invalid input! Please enter a number.");
+                    Console.WriteLine("Invalid input! Please enter a number.");
                     continue;
                 }
 
@@ -64,19 +64,19 @@ namespace ContactBookApp
                     case 4: UpdateContactMenu(contactBook); break;
                     case 5: DeleteContactMenu(contactBook); break;
                     case 0: Console.WriteLine("Exiting program..."); break;
-                    default: Console.WriteLine("❌ Invalid option. Try again."); break;
+                    default: Console.WriteLine(" Invalid option. Try again."); break;
                 }
 
             } while(choice != 0);
         }
 
-        // --- MENU ACTION METHODS ---
+        //  MENU ACTION METHODS
 
         static void AddContact(ContactBook contactBook)
         {
             Console.WriteLine("\n--- Add Contact ---");
             Console.Write("First Name: ");
-            // Use ?? string.Empty to safely handle null input
+            // Empty to safely handle null input
             string firstName = Console.ReadLine() ?? string.Empty; 
             Console.Write("Last Name: ");
             string lastName = Console.ReadLine() ?? string.Empty;
@@ -100,7 +100,7 @@ namespace ContactBookApp
             Console.Write("Enter contact number to view details: ");
             if(!int.TryParse(Console.ReadLine(), out int index) || index <= 0)
             {
-                Console.WriteLine("❌ Invalid input.");
+                Console.WriteLine(" Invalid input.");
                 return;
             }
 
@@ -109,7 +109,7 @@ namespace ContactBookApp
             
             if(c == null)
             {
-                Console.WriteLine("❌ Contact not found.");
+                Console.WriteLine(" Contact not found.");
                 return;
             }
 
@@ -129,7 +129,7 @@ namespace ContactBookApp
             Console.Write("Enter contact number to delete: ");
             if(!int.TryParse(Console.ReadLine(), out int index) || index <= 0)
             {
-                Console.WriteLine("❌ Invalid input.");
+                Console.WriteLine(" Invalid input.");
                 return;
             }
 
@@ -146,7 +146,7 @@ namespace ContactBookApp
             Console.Write("Enter contact number to update: ");
             if (!int.TryParse(Console.ReadLine(), out int index) || index <= 0)
             {
-                Console.WriteLine("❌ Invalid input.");
+                Console.WriteLine(" Invalid input.");
                 return;
             }
 
@@ -154,7 +154,7 @@ namespace ContactBookApp
             Contact? contactToUpdate = contactBook.GetContact(zeroBasedIndex);
             if (contactToUpdate == null)
             {
-                Console.WriteLine("❌ Contact not found.");
+                Console.WriteLine("Ma, this contact not found.");
                 return;
             }
 
@@ -183,7 +183,7 @@ namespace ContactBookApp
                 if (ValidateMobileNumber(newMobile))
                     contactToUpdate.MobileNumber = newMobile;
                 else 
-                    Console.WriteLine("⚠️ Invalid format. Mobile number was not updated.");
+                    Console.WriteLine(" Invalid format. Mobile number was not updated.");
             }
 
             // Prompt for email
@@ -194,7 +194,7 @@ namespace ContactBookApp
                 if (ValidateEmail(newEmail))
                     contactToUpdate.Email = newEmail;
                 else
-                    Console.WriteLine("⚠️ Invalid format. Email was not updated.");
+                    Console.WriteLine(" Invalid format. Email was not updated.");
             }
             
             // Date Update 
@@ -206,14 +206,14 @@ namespace ContactBookApp
             }
             else if (!string.IsNullOrWhiteSpace(newDateString))
             {
-                Console.WriteLine("⚠️ Invalid date format, birthdate was not updated.");
+                Console.WriteLine(" Invalid date format, birthdate was not updated.");
             }
 
             // The object is modified by reference, but we call update for consistency
             contactBook.UpdateContact(zeroBasedIndex, contactToUpdate);
         }
         
-        // --- VALIDATION HELPER METHODS ---
+        // VALIDATION METHODS
         
         // Generic wrapper for repeating validation prompts
         static string GetValidInput(string prompt, Func<string?, bool> validator)
@@ -225,14 +225,14 @@ namespace ContactBookApp
                 input = Console.ReadLine();
                 if (validator(input))
                 {
-                    // Use ?? string.Empty just in case, though validator should handle null/empty
+                    // Use ?? str
                     return input ?? string.Empty; 
                 }
-                Console.WriteLine("❌ Invalid format. Please try again.");
+                Console.WriteLine(" Invalid format. Please try again.");
             } while (true);
         }
 
-        // Specific Mobile Validation Logic
+        // This is for mobile validation logic
         static bool ValidateMobileNumber(string? mobile)
         {
             // Simple validation: 9 digits, non-zero start.
@@ -240,19 +240,19 @@ namespace ContactBookApp
             return !string.IsNullOrWhiteSpace(mobile) && mobile.Length == 9 && long.TryParse(mobile, out long num) && num > 0;
         }
 
-        // GetValidMobileNumber helper adapted for GetValidInput
+        // Get valid mobile nsmber
         static bool GetValidMobileNumber(string? mobile) => ValidateMobileNumber(mobile);
 
-        // Specific Email Validation Logic (Using Regex is best practice for C#)
+        // Specific Email Validation
         static bool ValidateEmail(string? email)
         {
             if (string.IsNullOrWhiteSpace(email)) return false;
 
-            // Basic Regex check for 'A@B.C' structure
+            // Check for structures with return
             return Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase);
         }
         
-        // GetValidEmail helper adapted for GetValidInput
+        // Get valid email
         static bool GetValidEmail(string? email) => ValidateEmail(email);
 
         static DateTime GetValidDate()
@@ -263,7 +263,7 @@ namespace ContactBookApp
                 if(DateTime.TryParse(Console.ReadLine(), out DateTime date))
                     return date;
 
-                Console.WriteLine("❌ Invalid date. Try again.");
+                Console.WriteLine("Invalid date. Try again.");
             }
         }
     }

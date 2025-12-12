@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\contactbookapp\\ContactBookApp.csproj": {}
+    "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\ContactBookApp\\ContactBookApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\contactbookapp\\ContactBookApp.csproj": {
+    "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\ContactBookApp\\ContactBookApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\contactbookapp\\ContactBookApp.csproj",
+        "projectUniqueName": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\ContactBookApp\\ContactBookApp.csproj",
         "projectName": "ContactBookApp",
-        "projectPath": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\contactbookapp\\ContactBookApp.csproj",
+        "projectPath": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\ContactBookApp\\ContactBookApp.csproj",
         "packagesPath": "C:\\Users\\Osayande\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\contactbookapp\\obj\\",
+        "outputPath": "C:\\Users\\Osayande\\Downloads\\Project_new\\Question_1\\ContactBookApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Osayande\\AppData\\Roaming\\NuGet\\NuGet.Config"

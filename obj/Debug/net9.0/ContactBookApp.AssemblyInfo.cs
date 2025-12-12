@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ContactBookApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+390f5f776976b89f1abb867ad027f42d61141164")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33acf7c0613b20a2bf35f2cfa4760575d896ded3")]
 [assembly: System.Reflection.AssemblyProductAttribute("ContactBookApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ContactBookApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

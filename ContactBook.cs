@@ -13,7 +13,7 @@ namespace ContactBookApp
         public void AddContact(Contact newContact)
         {
             contacts.Add(newContact);
-            Console.WriteLine("✅ Contact added successfully!");
+            Console.WriteLine(" Contact added successfully!");
         }
 
         // Displays a numbered list of all contacts' names.
@@ -21,7 +21,7 @@ namespace ContactBookApp
         {
             if (contacts.Count == 0)
             {
-                Console.WriteLine("🚫 No contacts available.");
+                Console.WriteLine(" No contacts available.");
                 return;
             }
 
@@ -49,12 +49,12 @@ namespace ContactBookApp
         {
             if (index < 0 || index >= contacts.Count)
             {
-                Console.WriteLine("❌ Invalid contact number for update.");
+                Console.WriteLine(" Invalid contact number for update.");
                 return;
             }
             // retrieved by GetContact are often enough, but replacing it explicitly is clean.
             contacts[index] = updatedContact;
-            Console.WriteLine("✅ Contact updated successfully!");
+            Console.WriteLine(" Contact updated successfully!");
         }
 
         /// Deletes a contact at the specified zero-based index.
@@ -62,13 +62,13 @@ namespace ContactBookApp
         {
             if (index < 0 || index >= contacts.Count)
             {
-                Console.WriteLine("❌ Invalid contact number for deletion.");
+                Console.WriteLine(" Invalid contact number for deletion.");
                 return;
             }
             
             string deletedName = $"{contacts[index].FirstName} {contacts[index].LastName}";
             contacts.RemoveAt(index);
-            Console.WriteLine($"✅ Contact '{deletedName}' deleted successfully!");
+            Console.WriteLine($" Contact '{deletedName}' deleted successfully!");
         }
 
         /// <summary>
