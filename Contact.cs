@@ -5,7 +5,7 @@ namespace ContactBookApp
 
     class Contact
     {
-        // Properties (Encapsulation)
+        // Properties (Encapsulation.)
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Company { get; set; }
